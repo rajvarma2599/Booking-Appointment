@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shakti Beauty Salon - Book Your Appointment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans Devanagari', 'Arial', sans-serif;
+            background:
+                radial-gradient(ellipse at top, rgba(255, 153, 51, 0.8) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(18, 136, 7, 0.6) 0%, transparent 50%),
+                linear-gradient(45deg, #FF9933 0%, #FFFFFF 25%, #FFFFFF 75%, #128807 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 25% 25%, rgba(255, 215, 0, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 75% 75%, rgba(255, 20, 147, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 50% 50%, rgba(255, 153, 51, 0.05) 0%, transparent 40%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="mandala" patternUnits="userSpaceOnUse" width="100" height="100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23FF9933" stroke-width="1" opacity="0.1"/><circle cx="50" cy="50" r="30" fill="none" stroke="%23128807" stroke-width="1" opacity="0.1"/><circle cx="50" cy="50" r="20" fill="none" stroke="%23FF9933" stroke-width="1" opacity="0.1"/><circle cx="50" cy="50" r="10" fill="none" stroke="%23128807" stroke-width="1" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23mandala)"/></svg>') repeat;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+        body::after {
+            content: '🪔 🇮🇳 🪔';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            border: 3px solid #FF9933;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo {
+            font-size: 2.5rem;
+            color: #FF9933;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .tagline {
+            font-size: 1.1rem;
+            color: #128807;
+            font-style: italic;
+        }
+        .welcome-text {
+            font-size: 0.9rem;
+            color: #FF9933;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #FF9933;
+            font-size: 1.8rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        select, input[type="date"], input[type="time"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #FF9933;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            transition: border-color 0.3s;
+        }
+        select:focus, input:focus {
+            outline: none;
+            border-color: #128807;
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(45deg, #FF9933, #128807);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(45deg, #FFF8DC, #F0FFF0);
+            border-radius: 10px;
+            border: 2px solid #FF9933;
+            display: none;
+            text-align: center;
+        }
+        .result h3 {
+            color: #128807;
+            margin-bottom: 1rem;
+        }
+        .error {
+            color: #DC143C;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">शक्ति ब्यूटी सैलून</div>
+            <div class="tagline">Shakti Beauty Salon - Where Tradition Meets Elegance</div>
+            <div class="welcome-text">स्वागतम् | Welcome to Authentic Indian Beauty Experience</div>
+        </div>
+        <h1>Book Your Appointment</h1>
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="service">Service:</label>
+                <select id="service" required>
+                    <option value="">Select a service</option>
+                    <option value="ayurvedic-massage">Ayurvedic Massage</option>
+                    <option value="mehndi">Mehndi Application</option>
+                    <option value="hair-styling">Traditional Hair Styling</option>
+                    <option value="facial">Herbal Facial</option>
+                    <option value="manicure-pedicure">Manicure & Pedicure</option>
+                    <option value="bridal-makeup">Bridal Makeup</option>
+                </select>
+                <div class="error" id="serviceError"></div>
+            </div>
+            <div class="form-group">
+                <label for="staff">Preferred Therapist:</label>
+                <select id="staff" required>
+                    <option value="">Select therapist</option>
+                    <option value="priya">Priya (Ayurveda Expert)</option>
+                    <option value="meera">Meera (Mehndi Artist)</option>
+                    <option value="kavita">Kavita (Hair Specialist)</option>
+                    <option value="sunita">Sunita (Beauty Consultant)</option>
+                </select>
+                <div class="error" id="staffError"></div>
+            </div>
+            <div class="form-group">
+                <label for="date">Date:</label>
+                <input type="date" id="date" required>
+                <div class="error" id="dateError"></div>
+            </div>
+            <div class="form-group">
+                <label for="time">Time:</label>
+                <input type="time" id="time" required>
+                <div class="error" id="timeError"></div>
+            </div>
+            <button type="submit">Book Your Session</button>
+        </form>
+        <div class="result" id="result">
+            <h3>Namaste! Your Appointment is Confirmed</h3>
+            <p id="bookingDetails"></p>
+            <p style="margin-top: 1rem; color: #FF9933;">We look forward to pampering you with our traditional beauty treatments!</p>
+        </div>
+        <div class="footer">
+            <p>Experience the essence of Indian beauty at Shakti Beauty Salon</p>
+            <p>📞 Call us: +91-9876543210 | 📍 Location: Mumbai, India</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Clear previous errors
+            document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+            const service = document.getElementById('service').value;
+            const staff = document.getElementById('staff').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+
+            let isValid = true;
+
+            if (!service) {
+                document.getElementById('serviceError').textContent = 'Please select a service.';
+                isValid = false;
+            }
+            if (!staff) {
+                document.getElementById('staffError').textContent = 'Please select a therapist.';
+                isValid = false;
+            }
+            if (!date) {
+                document.getElementById('dateError').textContent = 'Please select a date.';
+                isValid = false;
+            }
+            if (!time) {
+                document.getElementById('timeError').textContent = 'Please select a time.';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Check if date is in the future
+                const selectedDate = new Date(date + ' ' + time);
+                const now = new Date();
+                if (selectedDate <= now) {
+                    document.getElementById('dateError').textContent = 'Please select a future date and time.';
+                    return;
+                }
+
+                // Service name mapping
+                const serviceNames = {
+                    'ayurvedic-massage': 'Ayurvedic Massage',
+                    'mehndi': 'Mehndi Application',
+                    'hair-styling': 'Traditional Hair Styling',
+                    'facial': 'Herbal Facial',
+                    'manicure-pedicure': 'Manicure & Pedicure',
+                    'bridal-makeup': 'Bridal Makeup'
+                };
+
+                // Show result
+                document.getElementById('bookingDetails').innerHTML =
+                    `<strong>Service:</strong> ${serviceNames[service]}<br>` +
+                    `<strong>Therapist:</strong> ${staff.split(' (')[0]}<br>` +
+                    `<strong>Date:</strong> ${new Date(date).toLocaleDateString('en-IN')}<br>` +
+                    `<strong>Time:</strong> ${time}`;
+                document.getElementById('result').style.display = 'block';
+
+                // Reset form
+                this.reset();
+            }
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+    </script>
+</body>
+</html>
